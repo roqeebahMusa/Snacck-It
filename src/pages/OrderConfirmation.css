@@ -1,0 +1,144 @@
+
+/* Order Confirmation Page */
+
+.order-confirmation-page {
+  min-height: 100vh;
+  padding: 60px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffaf2;
+  color: #352014;
+}
+
+/* Confirmation Card */
+
+.confirmation-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 55px 45px;
+  background: #ffffff;
+  border: 1px solid #f1e6d9;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(53, 32, 20, 0.06);
+}
+
+/* Success Icon */
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0e2;
+  color: #e87524;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+/* Confirmation Heading */
+
+.confirmation-label {
+  color: #e87524;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.confirmation-card h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.confirmation-message {
+  max-width: 460px;
+  margin: 0 auto;
+  color: #806d60;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* What's Next Section */
+
+.confirmation-info {
+  margin: 35px 0;
+  padding: 25px;
+  background: #fffaf2;
+  border: 1px solid #f1e6d9;
+  border-radius: 10px;
+}
+
+.confirmation-info h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.confirmation-info p {
+  color: #806d60;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Continue Shopping Button */
+
+.confirmation-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: #e87524;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.confirmation-btn:hover {
+  background: #c95e17;
+}
+
+/* Back Home Link */
+
+.back-home-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #806d60;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.back-home-link:hover {
+  color: #e87524;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .order-confirmation-page {
+    padding: 40px 5%;
+  }
+
+  .confirmation-card {
+    padding: 40px 22px;
+  }
+
+  .confirmation-card h1 {
+    font-size: 27px;
+  }
+
+  .confirmation-message {
+    font-size: 14px;
+  }
+
+  .confirmation-info {
+    padding: 20px;
+  }
+}

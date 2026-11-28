@@ -1,0 +1,259 @@
+
+/* About Page */
+
+.about-page {
+  background: #fffaf2;
+  color: #352014;
+}
+
+/* About Hero */
+
+.about-hero {
+  padding: 100px 7%;
+  text-align: center;
+  background: #fff4e8;
+}
+
+.about-label {
+  color: #e87524;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.about-hero h1 {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.about-hero h1 span {
+  color: #e87524;
+}
+
+.about-hero-text {
+  color: #806d60;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Our Story */
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 90px 7%;
+}
+
+.about-story-content h2 {
+  font-size: 36px;
+  margin-bottom: 22px;
+}
+
+.about-story-content > p:not(.about-label) {
+  color: #806d60;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.about-story-image {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.about-story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Our Mission */
+
+.about-mission {
+  padding: 85px 7%;
+  text-align: center;
+  background: #352014;
+  color: #ffffff;
+}
+
+.about-mission h2 {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.about-mission > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #ead9ca;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Why Choose Us */
+
+.about-why {
+  padding: 90px 7%;
+}
+
+.about-section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.about-section-heading h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.about-section-heading > p:last-child {
+  color: #806d60;
+  font-size: 15px;
+}
+
+.about-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-benefit-card {
+  padding: 35px 25px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #f1e6d9;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(53, 32, 20, 0.07);
+}
+
+.benefit-icon {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.about-benefit-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.about-benefit-card p {
+  color: #806d60;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Closing Section */
+
+.about-closing {
+  padding: 85px 7%;
+  text-align: center;
+  background: #fff4e8;
+}
+
+.about-closing h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.about-closing p {
+  color: #806d60;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.about-closing a {
+  display: inline-block;
+  padding: 14px 30px;
+  background: #e87524;
+  color: #ffffff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+.about-closing a:hover {
+  background: #c95e17;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 900px) {
+  .about-story {
+    gap: 35px;
+  }
+
+  .about-benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 75px 5%;
+  }
+
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .about-hero-text {
+    font-size: 15px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    padding: 65px 5%;
+    gap: 30px;
+  }
+
+  .about-story-content h2 {
+    font-size: 29px;
+  }
+
+  .about-story-image {
+    height: 280px;
+  }
+
+  .about-mission {
+    padding: 65px 5%;
+  }
+
+  .about-mission h2,
+  .about-section-heading h2,
+  .about-closing h2 {
+    font-size: 29px;
+  }
+
+  .about-why {
+    padding: 65px 5%;
+  }
+
+  .about-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .about-benefit-card {
+    padding: 30px 20px;
+  }
+
+  .about-closing {
+    padding: 65px 5%;
+  }
+}

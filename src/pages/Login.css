@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-sizing: border-box;
 }
 
 /* Logo */
@@ -36,6 +37,7 @@
   border: 1px solid #f0e3d7;
   border-radius: 14px;
   box-shadow: 0 10px 35px rgba(53, 32, 20, 0.07);
+  box-sizing: border-box;
 }
 
 .login-heading {
@@ -91,11 +93,58 @@
   font-family: Arial, sans-serif;
   font-size: 14px;
   outline: none;
-  transition: border 0.3s ease;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
 }
 
 .login-form-group input:focus {
   border-color: #e87524;
+  box-shadow: 0 0 0 3px rgba(232, 117, 36, 0.1);
+}
+
+/* Password Visibility */
+
+.login-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.login-password-wrapper input {
+  padding-right: 48px;
+}
+
+.login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8b7668;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.login-password-toggle:hover {
+  color: #e87524;
+}
+
+.login-password-toggle:focus-visible {
+  outline: 2px solid #e87524;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+.login-password-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 /* Forgot Password */
@@ -129,11 +178,39 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, opacity 0.3s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-.login-submit-btn:hover {
+.login-submit-btn:hover:not(:disabled) {
   background: #c95e17;
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+/* Login Loading Spinner */
+
+.login-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: loginSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Signup Link */

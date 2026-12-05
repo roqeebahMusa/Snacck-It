@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "../supabaseClient";
-import logo from "../assets/Snackk-it2.png";
+import logo from "../assets/Snackk-It2.png";
 import "./Signup.css";
 
 function Signup() {

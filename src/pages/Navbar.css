@@ -150,6 +150,143 @@
   border-color: #c95216;
 }
 
+
+/* User Profile */
+
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #e96b27;
+  background: #e96b27;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: #c95216;
+  border-color: #c95216;
+}
+
+/* Profile Dropdown */
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  width: 270px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #f1e6d9;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(53, 32, 20, 0.12);
+  z-index: 1100;
+}
+
+/* Profile Details */
+
+.profile-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff0e5;
+  color: #e96b27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.profile-user-info strong {
+  color: #352014;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-user-info span {
+  color: #806f63;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Dropdown Divider */
+
+.profile-divider {
+  height: 1px;
+  background: #f1e6d9;
+  margin: 16px 0;
+}
+
+/* Logout Button */
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: #352014;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #fff0e5;
+  color: #e96b27;
+}
+
+.logout-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 480px) {
+  .profile-dropdown {
+    right: -5px;
+    width: min(270px, calc(100vw - 40px));
+  }
+}
+
+
 /* Hamburger Button */
 
 .hamburger-btn {

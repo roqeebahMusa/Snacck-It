@@ -1,19 +1,90 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import "./Navbar.css";
 import logo from "../assets/Snakk-it.png";
 import { useCart } from "../contexts/CartContext";
+import { supabase } from "../supabaseClient";
 
 const Navbar = () => {
   const { cartItems } = useCart();
+
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
   const cartItemCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // Check the user's login session
+  useEffect(() => {
+    const getUserSession = async () => {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (!error) {
+        setUser(data.session?.user || null);
+      }
+
+      setAuthLoading(false);
+    };
+
+    getUserSession();
+
+    // Listen for login and logout changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null);
+      setAuthLoading(false);
+      setProfileOpen(false);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
   const closeMenu = () => {
     setMenuOpen(false);
+    setProfileOpen(false);
+  };
+
+  // Get the user's name and email
+  const fullName =
+    user?.user_metadata?.full_name ||
+    user?.user_metadata?.name ||
+    "My Account";
+
+  const email = user?.email || "";
+
+  // Generate initials from the user's name
+  const getInitials = () => {
+    if (fullName !== "My Account") {
+      const nameParts = fullName.trim().split(/\s+/);
+
+      if (nameParts.length >= 2) {
+        return `${nameParts[0][0]}${nameParts[1][0]}`.toUpperCase();
+      }
+
+      return nameParts[0].slice(0, 2).toUpperCase();
+    }
+
+    return email.slice(0, 2).toUpperCase();
+  };
+
+  // Log out the user
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    closeMenu();
+    window.location.assign("/");
   };
 
   return (
@@ -42,24 +113,64 @@ const Navbar = () => {
 
         {/* Navigation Links */}
         <div className="nav-links">
-          <a href="/" className={window.location.pathname === "/" ? "active" : ""} onClick={closeMenu}>Home</a>
+          <a
+            href="/"
+            className={window.location.pathname === "/" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            Home
+          </a>
 
-          <a href="/shop" className={window.location.pathname === "/shop" ? "active" : ""} onClick={closeMenu}>Shop</a>
+          <a
+            href="/shop"
+            className={window.location.pathname === "/shop" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            Shop
+          </a>
 
-          <a href="/about" className={window.location.pathname === "/about" ? "active" : ""} onClick={closeMenu}>About Us</a>
+          <a
+            href="/about"
+            className={window.location.pathname === "/about" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            About Us
+          </a>
 
-          <a href="/contact" className={window.location.pathname === "/contact" ? "active" : ""} onClick={closeMenu}>Contact</a>
+          <a
+            href="/contact"
+            className={window.location.pathname === "/contact" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            Contact
+          </a>
 
-          <a href="/services" className={window.location.pathname === "/services" ? "active" : ""} onClick={closeMenu}>Services</a>
+          <a
+            href="/services"
+            className={window.location.pathname === "/services" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            Services
+          </a>
 
-          <a href="/faq" className={window.location.pathname === "/faq" ? "active" : ""} onClick={closeMenu}>FAQ</a>
+          <a
+            href="/faq"
+            className={window.location.pathname === "/faq" ? "active" : ""}
+            onClick={closeMenu}
+          >
+            FAQ
+          </a>
         </div>
 
         {/* Navigation Actions */}
         <div className="nav-actions">
 
           {/* Search */}
-          <button className="icon-btn" type="button" aria-label="Search">
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label="Search"
+          >
             <svg viewBox="0 0 24 24">
               <circle cx="10.8" cy="10.8" r="6.8" />
               <path d="m16 16 5 5" />
@@ -67,22 +178,95 @@ const Navbar = () => {
           </button>
 
           {/* Shopping Cart */}
-          <a href="/cart" className="icon-btn cart-btn" aria-label="Shopping Cart" onClick={closeMenu}>
+          <a
+            href="/cart"
+            className="icon-btn cart-btn"
+            aria-label="Shopping Cart"
+            onClick={closeMenu}
+          >
             <svg viewBox="0 0 24 24">
               <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6" />
               <circle cx="10" cy="20" r="1" />
               <circle cx="18" cy="20" r="1" />
             </svg>
+
             <span className="cart-count">{cartItemCount}</span>
           </a>
 
-          {/* Login and Sign Up */}
-          <a href="/login" className="login-btn" onClick={closeMenu}>Login</a>
-          <a href="/signup" className="signup-btn" onClick={closeMenu}>Sign Up</a>
+          {/* Login and Sign Up / User Profile */}
+          {!authLoading && (
+            <>
+              {user ? (
+                <div className="profile-container">
+
+                  <button
+                    type="button"
+                    className="profile-btn"
+                    aria-label="Open profile menu"
+                    aria-expanded={profileOpen}
+                    onClick={() => setProfileOpen(!profileOpen)}
+                  >
+                    {getInitials()}
+                  </button>
+
+                  {profileOpen && (
+                    <div className="profile-dropdown">
+
+                      <div className="profile-details">
+                        <div className="profile-avatar">
+                          {getInitials()}
+                        </div>
+
+                        <div className="profile-user-info">
+                          <strong>{fullName}</strong>
+                          <span>{email}</span>
+                        </div>
+                      </div>
+
+                      <div className="profile-divider"></div>
+
+                      <button
+                        type="button"
+                        className="logout-btn"
+                        onClick={handleLogout}
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <path d="M10 17l5-5-5-5" />
+                          <path d="M15 12H3" />
+                          <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                        </svg>
+
+                        Logout
+                      </button>
+
+                    </div>
+                  )}
+
+                </div>
+              ) : (
+                <>
+                  <a
+                    href="/login"
+                    className="login-btn"
+                    onClick={closeMenu}
+                  >
+                    Login
+                  </a>
+
+                  <a
+                    href="/signup"
+                    className="signup-btn"
+                    onClick={closeMenu}
+                  >
+                    Sign Up
+                  </a>
+                </>
+              )}
+            </>
+          )}
 
         </div>
       </div>
-
     </nav>
   );
 };

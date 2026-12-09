@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import "./Navbar.css";
 import logo from "../assets/Snakk-it.png";
@@ -220,6 +219,7 @@ const Navbar = () => {
 
                       <div className="profile-divider"></div>
 
+                      {/* My Profile */}
                       <a
                         href="/profile"
                         className="profile-menu-link"
@@ -232,6 +232,22 @@ const Navbar = () => {
                         My Profile
                       </a>
 
+                      {/* My Orders */}
+                      <a
+                        href="/order-history"
+                        className="profile-menu-link"
+                        onClick={closeMenu}
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 4h16v16H4z" />
+                          <path d="M8 8h8M8 12h8M8 16h5" />
+                        </svg>
+                        My Orders
+                      </a>
+
+                      <div className="profile-divider"></div>
+
+                      {/* Logout */}
                       <button
                         type="button"
                         className="logout-btn"

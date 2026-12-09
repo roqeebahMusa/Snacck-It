@@ -14,6 +14,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-sizing: border-box;
 }
 
 /* Logo */
@@ -150,7 +151,6 @@
   border-color: #c95216;
 }
 
-
 /* User Profile */
 
 .profile-container {
@@ -173,6 +173,7 @@
   align-items: center;
   justify-content: center;
   transition: 0.3s ease;
+  flex-shrink: 0;
 }
 
 .profile-btn:hover {
@@ -186,13 +187,15 @@
   position: absolute;
   top: calc(100% + 15px);
   right: 0;
-  width: 270px;
-  padding: 18px;
+  width: 320px;
+  max-width: calc(100vw - 30px);
+  padding: 20px;
+  box-sizing: border-box;
   background: #ffffff;
   border: 1px solid #f1e6d9;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: 0 8px 25px rgba(53, 32, 20, 0.12);
-  z-index: 1100;
+  z-index: 2000;
 }
 
 /* Profile Details */
@@ -241,14 +244,49 @@
 .profile-divider {
   height: 1px;
   background: #f1e6d9;
-  margin: 16px 0;
+  margin: 14px 0 8px;
+}
+
+/* Profile Dropdown Links */
+
+.profile-menu-link {
+  width: 100%;
+  padding: 11px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #352014;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.profile-menu-link:hover {
+  background: #fff0e5;
+  color: #e96b27;
+}
+
+.profile-menu-link svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Logout Button */
 
 .logout-btn {
   width: 100%;
-  padding: 10px;
+  padding: 11px 10px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -276,16 +314,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* Small Mobile Screens */
-
-@media (max-width: 480px) {
-  .profile-dropdown {
-    right: -5px;
-    width: min(270px, calc(100vw - 40px));
-  }
-}
-
 
 /* Hamburger Button */
 
@@ -352,6 +380,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 25px;
+    box-sizing: border-box;
   }
 
   .navbar-menu.menu-open {
@@ -375,6 +404,17 @@
     flex-wrap: wrap;
     gap: 15px;
   }
+
+  /* Tablet Profile Dropdown */
+
+  .profile-dropdown {
+    position: fixed;
+    top: 105px;
+    right: 20px;
+    left: auto;
+    width: 320px;
+    max-width: calc(100vw - 40px);
+  }
 }
 
 /* Small Mobile Screens */
@@ -396,69 +436,15 @@
   .nav-actions {
     gap: 12px;
   }
-}
 
+  /* Mobile Profile Dropdown */
 
-/* Profile Dropdown Menu Links */
-
-.profile-menu-link {
-  width: 100%;
-  padding: 11px 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #352014;
-  background: transparent;
-  border: none;
-  border-radius: 7px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s ease;
-}
-
-.profile-menu-link:hover {
-  background: #fff0e5;
-  color: #e96b27;
-}
-
-/* My Profile Icon */
-
-.profile-menu-link svg {
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Compact Dropdown Spacing */
-
-.profile-dropdown {
-  width: 320px;
-  max-width: calc(100vw - 30px);
-  padding: 20px;
-  box-sizing: border-box;
-  border-radius: 14px;
-}
-
-.profile-divider {
-  margin: 14px 0 8px;
-}
-
-.logout-btn {
-  padding: 11px 10px;
-  font-size: 14px;
-}
-
-/* Mobile Profile Dropdown */
-
-@media (max-width: 480px) {
   .profile-dropdown {
-    right: 0;
+    position: fixed;
+    top: 85px;
+    right: 15px;
+    left: auto;
     width: min(320px, calc(100vw - 30px));
+    max-width: none;
   }
 }

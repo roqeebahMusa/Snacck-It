@@ -397,3 +397,68 @@
     gap: 12px;
   }
 }
+
+
+/* Profile Dropdown Menu Links */
+
+.profile-menu-link {
+  width: 100%;
+  padding: 11px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #352014;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.profile-menu-link:hover {
+  background: #fff0e5;
+  color: #e96b27;
+}
+
+/* My Profile Icon */
+
+.profile-menu-link svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Compact Dropdown Spacing */
+
+.profile-dropdown {
+  width: 320px;
+  max-width: calc(100vw - 30px);
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 14px;
+}
+
+.profile-divider {
+  margin: 14px 0 8px;
+}
+
+.logout-btn {
+  padding: 11px 10px;
+  font-size: 14px;
+}
+
+/* Mobile Profile Dropdown */
+
+@media (max-width: 480px) {
+  .profile-dropdown {
+    right: 0;
+    width: min(320px, calc(100vw - 30px));
+  }
+}

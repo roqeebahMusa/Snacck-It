@@ -18,7 +18,6 @@ const Navbar = () => {
     0
   );
 
-  // Check the user's login session
   useEffect(() => {
     const getUserSession = async () => {
       const { data, error } = await supabase.auth.getSession();
@@ -32,7 +31,6 @@ const Navbar = () => {
 
     getUserSession();
 
-    // Listen for login and logout changes
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -51,7 +49,6 @@ const Navbar = () => {
     setProfileOpen(false);
   };
 
-  // Get the user's name and email
   const fullName =
     user?.user_metadata?.full_name ||
     user?.user_metadata?.name ||
@@ -59,7 +56,6 @@ const Navbar = () => {
 
   const email = user?.email || "";
 
-  // Generate initials from the user's name
   const getInitials = () => {
     if (fullName !== "My Account") {
       const nameParts = fullName.trim().split(/\s+/);
@@ -74,7 +70,6 @@ const Navbar = () => {
     return email.slice(0, 2).toUpperCase();
   };
 
-  // Log out the user
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
 
@@ -224,6 +219,18 @@ const Navbar = () => {
                       </div>
 
                       <div className="profile-divider"></div>
+
+                      <a
+                        href="/profile"
+                        className="profile-menu-link"
+                        onClick={closeMenu}
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <circle cx="12" cy="8" r="4" />
+                          <path d="M4 21a8 8 0 0 1 16 0" />
+                        </svg>
+                        My Profile
+                      </a>
 
                       <button
                         type="button"

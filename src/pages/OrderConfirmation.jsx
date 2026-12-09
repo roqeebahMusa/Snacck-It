@@ -1,7 +1,9 @@
-import "./OrderConfirmation.css"
 
+import "./OrderConfirmation.css";
 
 function OrderConfirmation() {
+  const orderReference = sessionStorage.getItem("snackkItOrderReference");
+
   return (
     <div className="order-confirmation-page">
       <div className="confirmation-card">
@@ -15,6 +17,13 @@ function OrderConfirmation() {
           Your order has been received successfully.
           We're excited to prepare your favourite snacks!
         </p>
+
+        {orderReference && (
+          <div className="confirmation-info">
+            <h3>Your Order Reference</h3>
+            <p>{orderReference}</p>
+          </div>
+        )}
 
         <div className="confirmation-info">
           <h3>What's Next?</h3>

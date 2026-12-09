@@ -1,10 +1,11 @@
 
 import { useCart } from "../contexts/CartContext";
 import { useState } from "react";
+import { supabase } from "../supabaseClient";
 import "./Checkout.css";
 
 function Checkout() {
-  const { cartItems } = useCart();
+  const { cartItems, clearCart } = useCart();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -12,6 +13,9 @@ function Checkout() {
     address: "",
     note: "",
   });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const subtotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -27,10 +31,85 @@ function Checkout() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    alert("Your checkout form is ready. Order submission will be connected next!");
+    if (cartItems.length === 0) {
+      setErrorMessage("Your cart is empty.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      // Get the currently logged-in customer
+      const { data, error: authError } = await supabase.auth.getUser();
+
+      if (authError) {
+        throw authError;
+      }
+
+      const user = data?.user;
+
+      if (!user) {
+        setErrorMessage("Please log in before placing your order.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Save the order in Supabase
+      const { data: order, error: orderError } = await supabase
+        .from("orders")
+        .insert([
+          {
+            user_id: user.id,
+            full_name: formData.fullName.trim(),
+            phone: formData.phone.trim(),
+            delivery_address: formData.address.trim(),
+            note: formData.note.trim(),
+            items: cartItems.map((item) => ({
+              product_id: item.id,
+              name: item.name,
+              price: item.price,
+              quantity: item.quantity,
+              image: item.image,
+            })),
+            subtotal: subtotal,
+            total: subtotal,
+          },
+        ])
+        .select("id")
+        .single();
+
+      if (orderError) {
+        throw orderError;
+      }
+
+      // Create a customer-friendly order reference
+      const orderReference = `SNK-${order.id
+        .slice(0, 8)
+        .toUpperCase()}`;
+
+      sessionStorage.setItem(
+        "snackkItOrderReference",
+        orderReference
+      );
+
+      // Clear the cart only after successful order submission
+      clearCart();
+
+      // Redirect to order confirmation
+      window.location.assign("/order-confirmation");
+    } catch (error) {
+      console.error("Order submission error:", error);
+
+      setErrorMessage(
+        error.message || "Something went wrong. Please try again."
+      );
+
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -105,8 +184,16 @@ function Checkout() {
               />
             </div>
 
-            <button type="submit" className="place-order-btn">
-              Place Order
+            {errorMessage && (
+              <p className="checkout-error">{errorMessage}</p>
+            )}
+
+            <button
+              type="submit"
+              className="place-order-btn"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Placing Order..." : "Place Order"}
             </button>
           </form>
 

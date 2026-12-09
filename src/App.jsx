@@ -1,3 +1,4 @@
+
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
@@ -10,9 +11,9 @@ import FAQ from "./pages/FAQ";
 import Services from "./pages/Services";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 import Terms from "./pages/Terms";
-// import "./supabaseTest";
-// import "./supabaseTest";
+import OrderHistory from "./pages/OrderHistory";
 
 function App() {
   const currentPath = window.location.pathname;
@@ -28,22 +29,26 @@ function App() {
       ) : currentPath === "/order-confirmation" ? (
         <OrderConfirmation />
       ) : currentPath === "/about" ? (
-         <About />
+        <About />
       ) : currentPath === "/contact" ? (
         <Contact />
       ) : currentPath === "/faq" ? (
         <FAQ />
       ) : currentPath === "/services" ? (
-       <Services />
+        <Services />
       ) : currentPath === "/signup" ? (
-      <Signup />
+        <Signup />
       ) : currentPath === "/login" ? (
-      <Login />
+        <Login />
+      ) : currentPath === "/profile" ? (
+        <Profile />
       ) : currentPath === "/terms" ? (
-      <Terms />
+        <Terms />
+      ) : currentPath === "/order-history" ? (
+        <OrderHistory />
       ) : (
-      <Home />
-)}
+        <Home />
+      )}
     </CartProvider>
   );
 }

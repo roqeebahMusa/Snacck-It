@@ -8,6 +8,7 @@ function OrderHistory() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -38,6 +39,21 @@ function OrderHistory() {
     fetchOrders();
   }, []);
 
+  // Close popup when the Escape key is pressed
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setSelectedOrder(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const formatDate = (date) => {
     return new Date(date).toLocaleDateString("en-NG", {
       day: "numeric",
@@ -55,7 +71,7 @@ function OrderHistory() {
   };
 
   const getStatusClass = (status) => {
-    return status.toLowerCase().replace(/\s+/g, "-");
+    return (status || "Pending").toLowerCase().replace(/\s+/g, "-");
   };
 
   if (loading) {
@@ -135,7 +151,7 @@ function OrderHistory() {
                         order.status
                       )}`}
                     >
-                      {order.status}
+                      {order.status || "Pending"}
                     </span>
                   </div>
 
@@ -175,7 +191,13 @@ function OrderHistory() {
                       <h3>{formatPrice(order.total)}</h3>
                     </div>
 
-                    <a href="/shop">Continue Shopping</a>
+                    <button
+                      type="button"
+                      className="view-order-btn"
+                      onClick={() => setSelectedOrder(order)}
+                    >
+                      View Order Details
+                    </button>
                   </div>
 
                 </article>
@@ -185,6 +207,125 @@ function OrderHistory() {
 
         </div>
       </main>
+
+      {/* ORDER DETAILS POPUP */}
+      {selectedOrder && (
+        <div
+          className="order-modal-overlay"
+          onClick={() => setSelectedOrder(null)}
+        >
+          <div
+            className="order-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="order-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="order-modal-header">
+              <div>
+                <span>ORDER DETAILS</span>
+                <h2 id="order-modal-title">
+                  {getOrderReference(selectedOrder.id)}
+                </h2>
+                <p>{formatDate(selectedOrder.created_at)}</p>
+              </div>
+
+              <button
+                type="button"
+                className="order-modal-close"
+                onClick={() => setSelectedOrder(null)}
+                aria-label="Close order details"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div className="order-modal-status">
+              <span>Order Status</span>
+              <strong
+                className={`order-status ${getStatusClass(
+                  selectedOrder.status
+                )}`}
+              >
+                {selectedOrder.status || "Pending"}
+              </strong>
+            </div>
+
+            <div className="order-modal-divider"></div>
+
+            <section className="order-modal-section">
+              <h3>Items Ordered</h3>
+
+              <div className="order-modal-products">
+                {selectedOrder.items.map((item, index) => (
+                  <div
+                    className="order-modal-product"
+                    key={`${selectedOrder.id}-${index}`}
+                  >
+                    {item.image ? (
+                      <img src={item.image} alt={item.name} />
+                    ) : (
+                      <div className="order-product-placeholder">
+                        🍪
+                      </div>
+                    )}
+
+                    <div className="order-modal-product-info">
+                      <h4>{item.name}</h4>
+                      <p>
+                        {item.quantity} × {formatPrice(item.price)}
+                      </p>
+                    </div>
+
+                    <strong>
+                      {formatPrice(item.price * item.quantity)}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="order-modal-divider"></div>
+
+            <section className="order-modal-section">
+              <h3>Delivery Information</h3>
+
+              <div className="order-delivery-detail">
+                <span>Full Name</span>
+                <p>{selectedOrder.full_name}</p>
+              </div>
+
+              <div className="order-delivery-detail">
+                <span>Phone Number</span>
+                <p>{selectedOrder.phone}</p>
+              </div>
+
+              <div className="order-delivery-detail">
+                <span>Delivery Address</span>
+                <p>{selectedOrder.delivery_address}</p>
+              </div>
+
+              {selectedOrder.note && (
+                <div className="order-delivery-detail">
+                  <span>Order Note</span>
+                  <p>{selectedOrder.note}</p>
+                </div>
+              )}
+            </section>
+
+            <div className="order-modal-divider"></div>
+
+            <div className="order-modal-total">
+              <span>Order Total</span>
+              <strong>{formatPrice(selectedOrder.total)}</strong>
+            </div>
+
+            <p className="order-modal-thankyou">
+              Thank you for choosing Snackk It! ❤️
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 }

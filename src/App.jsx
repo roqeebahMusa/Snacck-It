@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Terms from "./pages/Terms";
 import OrderHistory from "./pages/OrderHistory";
+import Admin from "./pages/Admin";
 
 function App() {
   const currentPath = window.location.pathname;
@@ -46,6 +47,8 @@ function App() {
         <Terms />
       ) : currentPath === "/order-history" ? (
         <OrderHistory />
+      ) : currentPath === "/admin" ? (
+        <Admin />
       ) : (
         <Home />
       )}
